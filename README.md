@@ -99,17 +99,18 @@ The single source of truth for all content. Renderers never read it directly —
 | `name` | string | resume header |
 | `info` | mapping: `email`, `phone`, `website`, `github`, `hugging-face`, `linkedin`, `miscellaneous` (list of strings) | resume header |
 | `education` | mapping: `university`, `degree`, `location`, `start`, `end`, `gpa`, `courses` (list of strings) | resume only |
-| `experience` | list of mappings: `title`, `company`, `location`, `start`, `end`, `bullets` (list of strings) | resume + site |
-| `projects` | list of mappings: `title`, `start`, `end`, optional `url`, optional `image`, `bullets` | resume (`title`, dates, `bullets`) and site (`image` when set; otherwise `og:image` when `url` exists) |
+| `experience` | list of mappings: `title`, `company`, `location`, `start`, `end`, `bullets`, optional `details` | resume + site |
+| `projects` | list of mappings: `title`, `start`, `end`, optional `url`, optional `image`, `bullets`, optional `details` | resume (`title`, dates, `bullets`) and site |
 | `skills` | mapping of category name → list of strings (currently `languages`, `frameworks`, `tools`) | resume + site |
 | `certifications` | list of strings | resume + site |
 
 Details worth knowing before you edit it:
 
-- **The site ignores `name`, `info`, and `education`.** It renders three pages — `/experience/`, `/projects/`, `/skills-certifications/` — from the remaining sections.
+- **The site ignores `name`, `info`, and `education`.** It renders `/experience/`, `/projects/`, and `/skills-certifications/`, plus a detail page for each experience or project that has a `details` mapping.
 - **The site iterates `skills` categories dynamically**, so a new category (`databases:`, say) renders without code changes. The resume renderer hardcodes `languages`, `frameworks`, and `tools`, so those three must exist for a resume build.
 - **Hyphenated keys become underscores** in the renderer (`hugging-face` is read as `hugging_face`), so keep the hyphen in `data.yaml`.
 - **Projects use independent `url` and `image` fields.** `url` optionally links the title; `image` adds a local or remote image without making it a link. If `image` is omitted, a `url` falls back to fetching its `og:image`; projects with neither remain text-only.
+- **Experience and projects can include `details`.** Each details mapping has `objective`, `outcomes`, `contributions`, `technical_details`, `skills`, and `images`. The site generates a two-column detail page and a “Learn more” link for each entry with details. Use image paths relative to `site/` (for example `/assets/images/placeholder-project.svg`) or remote image URLs.
 - **LaTeX special characters are escaped for you.** The resume renderer escapes `\ & % $ # _ { } ~ ^` in every field it prints, so those characters are safe to use in `data.yaml`.
 
 ## View files

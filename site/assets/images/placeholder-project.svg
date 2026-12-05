@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" rx="24" fill="#eff6ff"/>
+  <path d="M170 395h460M235 340l100-115 70 78 66-56 94 93" fill="none" stroke="#60a5fa" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+  <circle cx="335" cy="225" r="13" fill="#2563eb"/>
+  <circle cx="471" cy="247" r="13" fill="#2563eb"/>
+  <text x="400" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="30" fill="#1e3a8a">Add project photo or rendering</text>
+</svg>

@@ -34,6 +34,26 @@ experience:
       - Refactored workspace analysis code to simulate manipulator reachability and optimize object arrangement.
       - Implemented parametric URDF to test robots with different dimensions.
       - Designed, prototyped, and implemented an overtravel limit switch that cuts actuator power before mechanical travel limits are reached.
+    details:
+      objective: Design a safe, adaptable glovebox mock-up and supporting tools for a high-consequence robot manipulation testbed.
+      outcomes:
+        - Delivered a manufactured glovebox mock-up and an overtravel switch that cuts actuator power before the mechanical travel limit.
+        - The hardware addresses the physical testbed and overtravel-safety objectives; further testing should quantify stopping performance and reliability.
+      contributions:
+        - Turned open-ended requirements into modularity, assembly, human-safety, and robot-safety constraints.
+        - Refactored workspace analysis to simulate manipulator reachability and improve object arrangement.
+        - Implemented a parametric URDF so robots with different dimensions could be evaluated.
+        - Designed, prototyped, and implemented the actuator overtravel cutoff.
+      technical_details: >-
+        The work combined physical mock-up design and fabrication with robot workspace analysis. A parametric URDF supported dimension changes, while the limit-switch circuit interrupted actuator power before mechanical overtravel.
+      skills:
+        - Robotics testbed design
+        - URDF
+        - Workspace and reachability analysis
+        - Mechanical prototyping and fabrication
+        - Safety-focused system integration
+      images:
+        - /assets/images/placeholder-project.svg
   - title: Software Engineering Intern
     company: Lumberfi
     location: ""
@@ -42,6 +62,24 @@ experience:
     bullets:
       - Built a Python OCR pipeline with AWS Textract to convert timesheets to JSON for payroll processing.
       - Implemented robust parsing and error handling to preserve partial data when fields were unreadable.
+    details:
+      objective: Reduce manual timesheet transcription by converting submitted timesheets into structured data for payroll processing.
+      outcomes:
+        - Delivered the core workflow: timesheets are converted to JSON, and readable fields are retained when OCR cannot interpret every field.
+        - Accuracy and processing-time measurements were not quantified.
+      contributions:
+        - Built the OCR workflow with AWS Textract.
+        - Added parsing and error handling to retain partial results from imperfect scans.
+      technical_details: >-
+        The pipeline used AWS Textract for OCR and Python to normalize extracted fields into JSON. Error handling was designed to preserve usable data rather than discard an entire timesheet when one field was unreadable.
+      skills:
+        - Python
+        - AWS Textract
+        - OCR data extraction
+        - JSON processing
+        - Error handling
+      images:
+        - /assets/images/placeholder-project.svg
   
 projects:
   - title: Texas A&M University Robotics Team and Leadership Experience (TURTLE)
@@ -53,6 +91,26 @@ projects:
       - Leading a cost-reduction initiative for a mini-bot platform, targeting under $60 per unit from $130+.
       - Conducted trade studies and evaluated drivetrain architectures for reliable omnidirectional mobility.
       - Built parametric, constraint-based CAD assemblies using top-down design.
+    details:
+      objective: Develop reliable robot subsystems and reduce the mini-bot platform cost from over $130 to under $60 per unit without compromising practical mobility or integration.
+      outcomes:
+        - Led electromechanical design, subsystem integration, prototyping, and drivetrain evaluation.
+        - The under-$60 mini-bot cost is an active target; the available notes do not claim that it has been reached.
+      contributions:
+        - Led design, integration, and prototyping across core robot subsystems.
+        - Compared drivetrain architectures for omnidirectional mobility.
+        - Built parametric, constraint-based assemblies with a top-down CAD workflow.
+        - Started a cost-reduction effort with a target of less than $60 per mini-bot, down from more than $130.
+      technical_details: >-
+        Work spans electromechanical subsystem design and system integration. Drivetrain trade studies inform mobility decisions, while parametric top-down assemblies help coordinate geometry and evaluate design changes.
+      skills:
+        - Electromechanical design
+        - System integration
+        - Drivetrain trade studies
+        - Parametric CAD
+        - Prototyping
+      images:
+        - /assets/images/placeholder-project.svg
   - title: ML Powered Spirometer
     start: 2026
     end: 2026
@@ -61,6 +119,25 @@ projects:
       - CAD-modeled and 3D printed a spirometer prototype under hackathon time and parts constraints.
       - Built an analog front-end to protect Arduino inputs and stabilize readings.
       - Repaired a Bluetooth module and derived exhaled air volume from motor back-EMF.
+    details:
+      objective: Prototype a compact spirometer under hackathon time and parts constraints, using a measurable electrical signal to estimate exhaled air volume.
+      outcomes:
+        - Produced a CAD-modeled, 3D-printed prototype with an analog front-end for the Arduino.
+        - The integrated prototype established the measurement approach; calibration is the next step for evaluating volume-estimation accuracy.
+      contributions:
+        - Designed and fabricated the prototype within the available time and parts.
+        - Added input protection and signal conditioning to stabilize Arduino readings.
+        - Repaired the Bluetooth module and derived an approach for estimating exhaled volume from motor back-EMF.
+      technical_details: >-
+        The prototype combined a 3D-printed enclosure and an analog front-end that protected Arduino inputs. The measurement concept used the relationship between motor back-EMF and airflow to estimate exhaled volume.
+      skills:
+        - CAD
+        - FFF/FDM 3D printing
+        - Arduino
+        - Analog electronics
+        - Sensor signal conditioning
+      images:
+        - /assets/images/placeholder-project.svg
   - title: Bare-Metal ARM Operating System
     start: 2025
     end: 2025
@@ -69,6 +146,26 @@ projects:
       - Developed a bootable ARM operating system in C and assembly using linker scripts.
       - Wrote a UART driver with hardware register access and controlled memory layout.
       - Built CMake and Makefile workflows for cross-compilation and QEMU virtualization.
+    details:
+      objective: Build a bootable ARM operating system from the ground up and communicate through a directly implemented UART driver.
+      outcomes:
+        - Produced a bootable operating-system project with a UART driver and repeatable cross-compilation and QEMU workflows.
+      contributions:
+        - Implemented low-level system code in C and assembly and defined memory layout with linker scripts.
+        - Wrote a UART driver using direct hardware-register access.
+        - Automated cross-compilation and QEMU virtualization with CMake and Makefiles.
+      technical_details: >-
+        The project worked close to the hardware: linker scripts controlled memory placement, the UART driver accessed device registers directly, and the build system cross-compiled the code for ARM and launched it in QEMU.
+      skills:
+        - C
+        - Assembly
+        - ARM systems programming
+        - Linker scripts
+        - UART
+        - CMake and Make
+        - QEMU
+      images:
+        - /assets/images/placeholder-project.svg
   - title: FIRST Robotics Competition Team 9140
     start: 2023
     end: 2025
@@ -77,6 +174,25 @@ projects:
       - Served as lead engineer, pit chief, and founding member.
       - Led mechanical CAD design, manufacturing, system integration, and repair of competition robots.
       - Qualified for the FIRST Robotics World Championship twice and trained junior members in CAD and prototyping.
+    details:
+      objective: Design, build, and maintain competition robots while developing the team's engineering capability from its founding.
+      outcomes:
+        - Qualified for the FIRST Robotics World Championship twice.
+        - Trained junior members in CAD and prototyping.
+      contributions:
+        - Served as lead engineer, pit chief, and founding member.
+        - Led mechanical CAD, manufacturing, robot integration, and competition repairs.
+        - Helped junior teammates build CAD and prototyping skills.
+      technical_details: >-
+        The work covered the mechanical lifecycle of competition robots, from CAD and manufacturing through system integration and rapid pit repairs. This required coordinating design decisions with assembly and service needs.
+      skills:
+        - Mechanical CAD
+        - Manufacturing and prototyping
+        - Robot system integration
+        - Competition troubleshooting
+        - Technical leadership
+      images:
+        - /assets/images/placeholder-project.svg
 
 skills:
   languages:

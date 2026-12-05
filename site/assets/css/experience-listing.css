@@ -48,3 +48,12 @@
 .date {
     color: #7e7e7e;
 }
+
+.learn-more {
+    margin-top: 0.5rem;
+}
+
+.learn-more a {
+    color: var(--accent-color, #2563eb);
+    font-weight: 600;
+}

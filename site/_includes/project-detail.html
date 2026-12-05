@@ -1,0 +1,10 @@
+<link rel="stylesheet" href="{{ '/assets/css/project-detail.css' | relative_url }}">
+
+<div class="project-detail">
+    <div class="project-detail-content">
+        {{ include.content | markdownify }}
+    </div>
+    <aside class="project-detail-images">
+        {{ include.images | markdownify }}
+    </aside>
+</div>

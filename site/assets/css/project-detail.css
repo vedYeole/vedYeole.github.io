@@ -1,0 +1,32 @@
+.project-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.85fr);
+    align-items: start;
+    gap: 2rem;
+}
+
+.project-detail-content > :first-child {
+    margin-top: 0;
+}
+
+.project-detail-content h2 {
+    margin-top: 1.5rem;
+}
+
+.project-detail-content h2:first-child {
+    margin-top: 0;
+}
+
+.project-detail-images img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: 0.35rem;
+}
+
+@media (max-width: 768px) {
+    .project-detail {
+        grid-template-columns: 1fr;
+    }
+}
