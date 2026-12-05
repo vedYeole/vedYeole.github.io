@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#dbeafe"/>
+  <circle cx="200" cy="145" r="75" fill="#93c5fd"/>
+  <path d="M65 400c12-112 67-168 135-168s123 56 135 168z" fill="#93c5fd"/>
+  <text x="200" y="365" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#1e3a8a">Ved Yeole</text>
+</svg>

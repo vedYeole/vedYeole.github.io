@@ -100,7 +100,7 @@ The single source of truth for all content. Renderers never read it directly —
 | `info` | mapping: `email`, `phone`, `website`, `github`, `hugging-face`, `linkedin`, `miscellaneous` (list of strings) | resume header |
 | `education` | mapping: `university`, `degree`, `location`, `start`, `end`, `gpa`, `courses` (list of strings) | resume only |
 | `experience` | list of mappings: `title`, `company`, `location`, `start`, `end`, `bullets` (list of strings) | resume + site |
-| `projects` | list of mappings: `title`, `start`, `end`, `url`, `bullets` | resume (`title`, dates, `bullets`) and site (all fields; `url` is also fetched for its `og:image`) |
+| `projects` | list of mappings: `title`, `start`, `end`, optional `url`, optional `image`, `bullets` | resume (`title`, dates, `bullets`) and site (`image` when set; otherwise `og:image` when `url` exists) |
 | `skills` | mapping of category name → list of strings (currently `languages`, `frameworks`, `tools`) | resume + site |
 | `certifications` | list of strings | resume + site |
 
@@ -109,7 +109,7 @@ Details worth knowing before you edit it:
 - **The site ignores `name`, `info`, and `education`.** It renders three pages — `/experience/`, `/projects/`, `/skills-certifications/` — from the remaining sections.
 - **The site iterates `skills` categories dynamically**, so a new category (`databases:`, say) renders without code changes. The resume renderer hardcodes `languages`, `frameworks`, and `tools`, so those three must exist for a resume build.
 - **Hyphenated keys become underscores** in the renderer (`hugging-face` is read as `hugging_face`), so keep the hyphen in `data.yaml`.
-- **Every project's `url` is fetched during site rendering** and must be reachable; a missing `og:image` falls back to a placehold.co placeholder.
+- **Projects use independent `url` and `image` fields.** `url` optionally links the title; `image` adds a local or remote image without making it a link. If `image` is omitted, a `url` falls back to fetching its `og:image`; projects with neither remain text-only.
 - **LaTeX special characters are escaped for you.** The resume renderer escapes `\ & % $ # _ { } ~ ^` in every field it prints, so those characters are safe to use in `data.yaml`.
 
 ## View files
@@ -174,4 +174,4 @@ Rules the parser actually enforces (see `src/render/parser.py`):
 5. **`release-resume`** — publishes the PDF as a dated GitHub Release (`v<YYYY.MM.DD>-<sha>`).
 6. **`deploy-site`** — deploys the built site to GitHub Pages.
 
-Site rendering needs network access, since the renderer fetches each project's `url` to scrape its `og:image` (falling back to a placehold.co image).
+Site rendering makes network requests for projects that have a `url`, fetching an `og:image` or falling back to a placehold.co image. Projects without a `url` need no network request.

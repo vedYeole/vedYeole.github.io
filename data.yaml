@@ -1,192 +1,114 @@
-name: Kedar Panchal
+name: Ved Yeole
 
 info:
-  email: kedar.t.panchal@outlook.com
-  phone: +1 (737) 205-9033
-  website: kedarpanchal.github.io
-  github: KedarPanchal
-  hugging-face: KedarPanchal
-  linkedin: kedarpanchal
+  email: vedsyeole@gmail.com
+  website: vedyeole.portfoliobox.net
+  github: vedYeole
+  linkedin: vedyeole
   miscellaneous:
     - US Citizen
-    - TS/SCI Clearance
 
 education:
   university: Texas A&M University
-  degree: Bachelor of Science in Computer Science Honors, Minors in Cybersecurity and Mathematics
+  degree: Bachelor of Science in Mechanical Engineering, Engineering Honors, University Honors Academy, Dean's Honor Roll
   location: College Station, TX
   start: August 2025
-  end: May 2028
+  end: May 2029
   gpa: 4.0
   courses:
-    - Data Structures and Algorithms
-    - Computer Systems and Networking
-    - Linear Algebra
-    - Statistics
-    - Cryptography
-    - Foundations of Software Engineering Honors
-    - Computer Organization Honors
-    - Programming Languages
-    - Multivariable Calculus
-    - Program Design and Concepts Honors
+    - Engineering Mechanics
+    - Geometric Modeling for Mechanical Design
+    - Program Design and Concepts
+    - Principles of Electrical Engineering
 
 experience:
-  - title: Undergraduate Teaching Assistant, Department of Computer Science
-    company: Texas A&M University
+  - title: Robotics Research Intern
+    company: Robotics and Automation Design (RAD) Lab, Texas A&M University
     location: College Station, TX
-    start: September 2026
-    end: Present
+    start: 2026
+    end: 2026
     bullets:
-      - "Teaching Assistant for CSCE 222: Discrete Structures for Computing, supporting 20+ honors students in proofs, induction, runtime analysis, and combinatorics."
-      - Write rubrics for and grade 15+ student submissions biweekly, providing written feedback.
-      - Run appointment-based one-on-one and small-group (5+ students) sessions on proofs and exam preparation.
-  - title: Software Engineer Intern, Mission Systems
-    company: Northrop Grumman
-    location: San Antonio, TX
-    start: June 2026
-    end: August 2026
+      - Worked in a CUI and ITAR compliant applied research facility.
+      - Designed and manufactured a glovebox mock-up for a high-consequence robot manipulation testbed.
+      - Scoped constraints from ambiguity, prioritizing modularity, human and robot safety, and assembly process.
+      - Refactored workspace analysis code to simulate manipulator reachability and optimize object arrangement.
+      - Implemented parametric URDF to test robots with different dimensions.
+      - Designed, prototyped, and implemented an overtravel limit switch that cuts actuator power before mechanical travel limits are reached.
+  - title: Software Engineering Intern
+    company: Lumberfi
+    location: ""
+    start: 2023
+    end: 2024
     bullets:
-      - Designed a locally deployed agentic system that translates legacy C to Rust, eliminating memory vulnerabilities in-house.
-      - Built a 7-stage agentic loop (translate, evaluate, generate tests, execute) that reduced errors on repositories of 2000+ LOC.
-      - Increased model output speed by 10x by using speculative decoding, caching repeated results, and fine-tuning hyperparameters.
-      - Designed GitLab CI/CD pipelines to automate documentation generation, code linting, and deployment.
-      - Cut deployment time by 92% by creating Ansible playbook configuring a multi-container Podman application.
-      - Presented 3 demonstrations to executives and senior leadership, contributing to planned adoption in client-facing projects.
-  - title: Research Assistant, Department of Computer Science
-    company: Texas A&M University
-    location: College Station, TX
-    start: January 2026
-    end: Present
-    bullets:
-      - Designed and analyzed coverage algorithms for robots with limited sensing capabilities in polygonal environments with obstacles.
-      - Built a C++/CGAL simulation environment with exact polygon arithmetic to validate algorithm correctness and coverage.
-      - Reduced peak memory use by 90% and runtime by 85% via SQLite caching and lazy geometry computations on 20,000+ polygons.
-      - Parallelized computations across multiple synchronized threads using mutexes and thread pools, further reducing runtime.
-      - Debugged heap-use-after-free errors and geometric inconsistencies using LLDB and AddressSanitizer.
-  - title: AI Engineer
-    company: Firelight Innovations
-    location: College Station, TX
-    start: September 2025
-    end: January 2026
-    bullets:
-      - Integrated Recall.ai to stream live meeting audio into real-time transcription pipeline.
-      - Designed LangChain agent that transformed transcripts into structured data and generated websites live during client calls.
-      - Pitched the product at 2 competitions, presenting technical features and live demo to judges and investors.
-  - title: Automation Developer
-    company: MathNMore LLC
-    location: Austin, TX
-    start: July 2022
-    end: July 2025
-    bullets:
-      - Reduced loan payment notification time by 97.5% (2 hours to 3 minutes each month) by developing JavaScript automation that generates and issues late notices for 20+ loans.
-      - Tracked insurance bills for 20+ properties, integrating with existing spreadsheets for accessibility for non-technical employees.
-      - Maintained both automations for three years, updating scripts to accommodate changes in property acquisition and loan policies.
-  - title: Summer Robotics Research Intern, RobIn Lab
-    company: University of Texas at Austin
-    location: Austin, TX
-    start: June 2024
-    end: July 2024
-    bullets:
-      - Trained reinforcement learning policies for award-winning BaRiFlex robotic gripper to perform dexterous manipulation tasks.
-      - Built Python data pipelines converting ROS sensor recordings into HDF5 datasets for model training.
-      - Containerized Linux-only ROS toolchain with Docker for cross-platform development.
-      - Constructed the 3-D printed robot apparatus used in experiments.
+      - Built a Python OCR pipeline with AWS Textract to convert timesheets to JSON for payroll processing.
+      - Implemented robust parsing and error handling to preserve partial data when fields were unreadable.
   
 projects:
-  - title: Autonomous Fly-Actuated Rescuer
-    start: October 2026
-    end: November 2026
-    url: https://github.com/KedarPanchal/Autonomous-Fly-Actuated-Rescuer
-    bullets:
-      - Built autonomous search and rescue drone powered by neural model of real fruit fly brain for Meta's Global AI Hackathon.
-      - 4.6 million+ synapse subset of fruit fly brain controlled drone movement and collision avoidance using integrate-and-fire model.
-      - Neurons stimulated using camera and LiDAR data recorded from ROS2 and Gazebo simulation environment.
-      - Meta Muse Spark stimulated reproductive neurons to guide drone to investigate rescue targets or follow boustrophedon search.
-      - Developed 74+ automated tests covering motion planner, perception, and fly brain control.
-  - title: SWRM
-    start: September 2026
+  - title: Texas A&M University Robotics Team and Leadership Experience (TURTLE)
+    start: 2025
     end: Present
-    url: https://github.com/turtle-robotics/SWRM-Monorepo
+    image: https://placehold.co/400x300/1f2937/ffffff?text=TURTLE+Robot
     bullets:
-      - Implement Olfati-Saber flocking control algorithm in C++ for swarm of 20+ robots.
-      - Develop thread-safe data structures to eliminate memory leaks and data races using shared mutexes and smart pointers.
-      - Design ROS2 and Gazebo simulation environment modeling flocking dynamics to validate swarm algorithms before deployment.
-  - title: IMC Prosperity 4
-    start: April 2026
-    end: May 2026
-    url: https://github.com/KedarPanchal/IMC-Prosperity-4
+      - Led electromechanical design, system integration, and prototyping for core robot subsystems.
+      - Leading a cost-reduction initiative for a mini-bot platform, targeting under $60 per unit from $130+.
+      - Conducted trade studies and evaluated drivetrain architectures for reliable omnidirectional mobility.
+      - Built parametric, constraint-based CAD assemblies using top-down design.
+  - title: ML Powered Spirometer
+    start: 2026
+    end: 2026
+    image: https://placehold.co/400x300/1f2937/ffffff?text=Spirometer
     bullets:
-      - Placed in top 2.6% of 18,800 competitors in IMC Prosperity 4, a global algorithmic trading competition.
-      - Identified informed traders with k-means clustering and flagged anomalous trades with isolation forest algorithms to match high-performing competitors' strategies.
-      - Denoised time-series data with Fourier and Haar wavelet transforms to extract trends to guide algorithm design.
-      - Built Python and Matplotlib dashboard for exploring order book data and visualizing trader clusters.
-  - title: Mr. Breathe
-    start: January 2026
-    end: January 2026
-    url: https://devpost.com/software/mr-breathe
+      - CAD-modeled and 3D printed a spirometer prototype under hackathon time and parts constraints.
+      - Built an analog front-end to protect Arduino inputs and stabilize readings.
+      - Repaired a Bluetooth module and derived exhaled air volume from motor back-EMF.
+  - title: Bare-Metal ARM Operating System
+    start: 2025
+    end: 2025
+    image: https://placehold.co/400x300/1f2937/ffffff?text=ARM+OS
     bullets:
-      - Built intelligent spirometer measuring volume with Arduino, streaming data to Swift iOS app via custom BLE protocol.
-      - Architected Spring Boot backend and PostgreSQL database to store per-user profiles and spirometer readings.
-  - title: Hello World from Scratch
-    start: September 2025
-    end: December 2025
-    url: https://github.com/CSCE-120-Honors-Project/Hello-World-from-Scratch
+      - Developed a bootable ARM operating system in C and assembly using linker scripts.
+      - Wrote a UART driver with hardware register access and controlled memory layout.
+      - Built CMake and Makefile workflows for cross-compilation and QEMU virtualization.
+  - title: FIRST Robotics Competition Team 9140
+    start: 2023
+    end: 2025
+    image: https://placehold.co/400x300/1f2937/ffffff?text=FRC+Team+9140
     bullets:
-      - Co-developed bare-metal bootloader for ARM Cortex-A53 in C and assembly that loads and executes a program from disk, with no OS, standard library, or device drivers.
-      - Implemented the FAT32 filesystem driver from scratch, enabling the bootloader to read files from a virtual disk under QEMU.
-      - Wrote linker scripts defining the memory layout for bootloader and loaded program.
-  - title: GIMP AI Inpainter
-    start: January 2025
-    end: March 2025
-    url: https://github.com/KedarPanchal/GIMP-AI-Inpainting
-    bullets:
-      - Built Python plugin for GIMP 3.0 that adds generative AI inpainting, passing user selections as masks to SDXL model and returning results as new layers.
-      - Bootstrapped pip onto GIMP's bundled Python interpreter to install dependencies, working around GIMP's lack of package management in the plugin environment.
+      - Served as lead engineer, pit chief, and founding member.
+      - Led mechanical CAD design, manufacturing, system integration, and repair of competition robots.
+      - Qualified for the FIRST Robotics World Championship twice and trained junior members in CAD and prototyping.
 
 skills:
   languages:
     - Python
     - C/C++
-    - Go
-    - TypeScript/JavaScript
+    - C
     - Java
-    - SQL
-    - Bash
-    - HTML/CSS
-    - Haskell
+    - Assembly
+    - JavaScript
   frameworks:
-    - FastAPI
-    - LangGraph
-    - Next.js
-    - React.js
     - ROS2
-    - PyTorch
+    - MoveIt
+    - URDF
   tools:
-    - Docker
+    - SolidWorks
+    - Onshape
+    - KiCad
+    - DFM
+    - DFA
+    - Bild PDM
     - Git
-    - GitLab CI/CD
-    - GitHub Actions
-    - Podman
-    - Linux
-    - PostgreSQL
-    - Maven
     - CMake
-    - Redis
+    - FFF/FDM 3D Printing
+    - Band Saw
+    - Manual Mill
   ai_tools:
-    - Claude
-    - Codex
-    - GitHub Copilot
-    - Muse Code
-    - OpenCode
-    - llama.cpp
+    - AWS Textract
+    - Universal Robots e-Series Core
+    - Universal Robots e-Series Pro
+    - Universal Robots e-Series Application
 
 certifications:
-  - Get Started with Redis
-  - Deep Learning with Python
-  - Microsoft AI & ML Engineering
-  - DeepLearning.AI Machine Learning Specialization
-  - PCEP 30-02 Python Programmer
-  - "Certiport IT Specialist: Java"
-  - "Microsoft Office Specialist: Excel Associate"
-  - "Microsoft Office Specialist: Word Associate"
-  - "Microsoft Office Specialist: PowerPoint Associate"
+  - Universal Robots e-Series Core Track
+  - Universal Robots e-Series Pro Track
+  - Universal Robots e-Series Application Track

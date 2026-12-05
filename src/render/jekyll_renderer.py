@@ -45,11 +45,15 @@ order: {self._order_index}
             md.write('\n'.join(result_list))
 
     def _get_opengraph_url(self, url: str) -> str:
-        html = requests.get(url).text
-        soup = BeautifulSoup(html, 'html.parser')
-        og_tag = soup.find("meta", property="og:image")
-        if og_tag and og_tag.get("content"):
-            return og_tag["content"]
+        try:
+            response = requests.get(url, timeout=10)
+            response.raise_for_status()
+            soup = BeautifulSoup(response.text, 'html.parser')
+            og_tag = soup.find("meta", property="og:image")
+            if og_tag and og_tag.get("content"):
+                return og_tag["content"]
+        except requests.RequestException:
+            pass
         placehold_params = {"text": url}
         return f"https://placehold.co/400x400?{urllib.parse.urlencode(placehold_params)}"
 
@@ -64,14 +68,27 @@ order: {self._order_index}
             for project in src.projects:
                 text_column = f"{columns[column_index % 2]}_{column_index}"
                 image_column = f"{columns[(column_index + 1) % 2]}_{column_index}"
+                project_url = getattr(project, "url", None)
+                project_image = getattr(project, "image", None)
+                if project_url:
+                    title = f"### [{project.title}]({project_url})"
+                else:
+                    title = f"### {project.title}"
+
+                if project_image:
+                    image = f"![{project.title}]({project_image})"
+                elif project_url:
+                    image = f"![{project.title}]({self._get_opengraph_url(project_url)})"
+                else:
+                    image = ""
                 result_list = [
-                    f"### [{project.title}]({project.url})",
+                    title,
                     "{% capture " + text_column + " %}",
                     f"*{project.start} - {project.end}*",
                     *[f"- {bullet}" for bullet in project.bullets],
-                    "{% endcapture %}"
+                    "{% endcapture %}",
                     "{% capture " + image_column + " %}",
-                    f"![{project.title}]({self._get_opengraph_url(project.url)})",
+                    image,
                     "{% endcapture %}",
                     "{% include two-column.html col1=" + f"left_column_{column_index}" + " col2=" + f"right_column_{column_index}" + " %}",
                     "<hr />"

@@ -52,19 +52,30 @@ class LatexRenderer(Renderer):
         email = escape_latex(src.info.email)
         website = escape_latex(src.info.website)
         linkedin = escape_latex(src.info.linkedin)
-        github = escape_latex(src.info.github)
-        hugging_face = escape_latex(src.info.hugging_face)
+        github = escape_latex(getattr(src.info, "github", ""))
+        hugging_face = escape_latex(getattr(src.info, "hugging_face", ""))
+        phone = escape_latex(getattr(src.info, "phone", ""))
 
         result_list = [
             r"\begin{center}",
             r"{\Huge \textbf{" + escape_latex(src.name) + r"}} \\ [0.5em]",
             r"\small \href{mailto:" + email + r"}{" + email + r"} {\textbar }",
-            r"\small " + escape_latex(src.info.phone) + r" {\textbar }",
-            r"\small Website: \href{https://" + website + r"}{" + website + r"} {\textbar }",
-            r"\small LinkedIn: \href{https://www.linkedin.com/in/" + linkedin + r"}{" + linkedin + r"} \\",
-            r"\small GitHub: \href{https://www.github.com/" + github + r"}{" + github + r"} {\textbar }",
-            r"\small Hugging Face: \href{https://www.huggingface.co/" + hugging_face + r"}{" + hugging_face + r"}",
         ]
+        contact_items = []
+        if phone:
+            contact_items.append(r"\small " + phone)
+        if website:
+            contact_items.append(r"\small Website: \href{https://" + website + r"}{" + website + r"}")
+        if linkedin:
+            contact_items.append(r"\small LinkedIn: \href{https://www.linkedin.com/in/" + linkedin + r"}{" + linkedin + r"}")
+        if github:
+            contact_items.append(r"\small GitHub: \href{https://www.github.com/" + github + r"}{" + github + r"}")
+        if hugging_face:
+            contact_items.append(r"\small Hugging Face: \href{https://www.huggingface.co/" + hugging_face + r"}{" + hugging_face + r"}")
+        for i, item in enumerate(contact_items):
+            result_list.append(item)
+            if i < len(contact_items) - 1:
+                result_list[-1] += r" {\textbar }"
         # Add miscellaneous information if it exists
         for i, miscellany in enumerate(src.info.miscellaneous):
             # Prefix with a text bar to separate the first item from Hugging Face

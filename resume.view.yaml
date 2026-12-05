@@ -1,6 +1,12 @@
 name:
 
 info:
+  include:
+    - email
+    - website
+    - linkedin
+    - github
+    - miscellaneous
 
 education:
   include:
@@ -19,27 +25,25 @@ education:
 
 experience:
   include:
+    - 0
     - 1
-    - 2
-    - 3
 
 projects:
   include:
     - 0
+    - 1
     - 2
-    - -2
+    - 3
 
 skills:
   include:
-    - languages:
-        exclude:
-          - 8
+    - languages
     - frameworks
     - tools
     - ai_tools
 
 certifications:
   include:
+    - 0
+    - 1
     - 2
-    - 3
-    - 4

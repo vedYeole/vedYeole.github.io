@@ -1,7 +1,20 @@
 experience:
+  include:
+    - 0
+    - 1
 
 projects:
+  include:
+    - 0
+    - 1
+    - 2
+    - 3
 
 skills:
+  include:
+    - languages
+    - frameworks
+    - tools
+    - ai_tools
 
 certifications:
