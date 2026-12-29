@@ -9,6 +9,11 @@
     margin-top: 0;
 }
 
+.detail-metadata {
+    margin-top: 0;
+    color: #7e7e7e;
+}
+
 .project-detail-content h2 {
     margin-top: 1.5rem;
 }

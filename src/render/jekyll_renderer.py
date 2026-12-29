@@ -53,7 +53,11 @@ class JekyllRenderer(Renderer):
             )
         else:
             metadata = f"{item.start} - {item.end}"
-        metadata_markdown = f"*{metadata}*" if metadata else ""
+        metadata_html = (
+            f'<p class="detail-metadata"><em>{metadata}</em></p>'
+            if metadata
+            else ""
+        )
 
         page = (
             "---\n"
@@ -61,7 +65,7 @@ class JekyllRenderer(Renderer):
             f"title: {json.dumps(item.title)}\n"
             f"permalink: {permalink}\n"
             "menu: false\n"
-            f"---\n\n{metadata_markdown}\n\n"
+            f"---\n\n{metadata_html}\n\n"
             "{% capture detail_content %}\n"
             f"{content}\n"
             "{% endcapture %}\n\n"

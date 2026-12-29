@@ -66,7 +66,7 @@ experience:
     details:
       objective: Reduce manual timesheet transcription by converting submitted timesheets into structured data for payroll processing.
       outcomes:
-        - Delivered the core workflow: timesheets are converted to JSON, and readable fields are retained when OCR cannot interpret every field.
+        - "Delivered the core workflow: timesheets are converted to JSON, and readable fields are retained when OCR cannot interpret every field."
         - Accuracy and processing-time measurements were not quantified.
       contributions:
         - Built the OCR workflow with AWS Textract.
