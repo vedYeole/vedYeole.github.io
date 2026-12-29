@@ -176,3 +176,9 @@ Rules the parser actually enforces (see `src/render/parser.py`):
 6. **`deploy-site`** — deploys the built site to GitHub Pages.
 
 Site rendering makes network requests for projects that have a `url`, fetching an `og:image` or falling back to a placehold.co image. Projects without a `url` need no network request.
+
+## Attribution
+
+Based on [kedarpanchal.github.io](https://github.com/KedarPanchal/kedarpanchal.github.io) by Kedar Panchal, licensed under Apache 2.0. Modified by Ved Yeole.
+
+Personal content in this fork, including resume text, experience, and projects, is not covered by that license.
