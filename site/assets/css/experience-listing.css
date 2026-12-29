@@ -1,49 +1,40 @@
 /* Modified by Ved Yeole, 2026. Original work licensed under Apache 2.0. */
 .job-header {
-    font-size: 1.17em;
-    position: relative;
-    padding-bottom: 0.25em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.5rem;
+    row-gap: 0.15rem;
+    margin-bottom: 0.2em;
+    font-size: 1.1em;
 }
 
-.job-header p {
-    display: inline-block;
-    margin-bottom: 0.25em;
-}
-
-.job-title {
-    position: relative;
-    z-index: 1;
-}
-
-@media (min-width: 768px) {
-    .job-title::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        left: 1.4rem;
-        bottom: 0.3rem;
-        width: min(98%, calc(90vw - 1.4rem));
-        height: 0.15rem;
-        background: #ff1770;
-    }
+.job-header p,
+.metadata p {
+    margin: 0;
 }
 
 .job-title {
     font-weight: bold;
+    border-bottom: 0.15rem solid #ff1770;
 }
 
 .company-name {
     color: #7e7e7e;
 }
 
-.metadata {
-    display: block;
-    margin-bottom: 0.1em;
-    font-size: 0.9em;
+.job-separator,
+.metadata-separator {
+    color: #7e7e7e;
 }
 
-.metadata p {
-    display: inline;
+.metadata {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.4rem;
+    margin-bottom: 0.1em;
+    font-size: 0.9em;
 }
 
 .date {

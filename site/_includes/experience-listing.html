@@ -2,16 +2,18 @@
 <link rel="stylesheet" href="{{ '/assets/css/experience-listing.css' | relative_url }}">
 
 <section>
-    <span class="job-header">
+    <div class="job-header">
         <p class="job-title">{{ include.title }}</p>
-        <p> • </p>
+        <span class="job-separator" aria-hidden="true">•</span>
         <p class="company-name"><em>{{ include.company }}</em></p>
-    </span>
-    <span class="metadata">
+    </div>
+    <div class="metadata">
+        {% if include.location != blank %}
         <p class="location"><em>{{ include.location }}</em></p>
-        <p> • </p>
+        <span class="metadata-separator" aria-hidden="true">•</span>
+        {% endif %}
         <p class="date">{{ include.start }} – {{ include.end }}</p>
-    </span>
+    </div>
     {{ include.bullets | markdownify }}
     {% if include.detail_url != "" %}
     <p class="learn-more"><a href="{{ include.detail_url | relative_url }}">Learn more</a></p>
