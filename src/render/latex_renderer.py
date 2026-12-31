@@ -132,13 +132,25 @@ class LatexRenderer(Renderer):
         return '\n'.join(result_list)
     
     def _skills_certifications(self, src: SimpleNamespace) -> str:
+        category_labels = {
+            "design_and_cad": "Design & CAD",
+            "fabrication_and_prototyping": "Fabrication & Prototyping",
+            "electronics": "Electronics",
+            "robotics_and_simulation": "Robotics & Simulation",
+            "programming_languages": "Programming Languages",
+            "software_and_dev_tools": "Software & Dev Tools",
+        }
         result_list = [
             r"\resumesection{SKILLS \& CERTIFICATIONS}",
             r"\begin{itemize}",
-            r"\item \textbf{Programming Languages:} " + ', '.join(escape_latex(language) for language in src.skills.languages),
-            r"\item \textbf{Frameworks:} " + ', '.join(escape_latex(framework) for framework in src.skills.frameworks),
-            r"\item \textbf{Tools:} " + ', '.join(escape_latex(tool) for tool in src.skills.tools),
-            r"\item \textbf{AI Tools:} " + ', '.join(escape_latex(ai_tool) for ai_tool in src.skills.ai_tools),
+        ]
+        for category, items in src.skills.__dict__.items():
+            label = category_labels.get(category, category.replace("_", " ").title())
+            result_list.append(
+                r"\item \textbf{" + escape_latex(label) + ":} "
+                + ', '.join(escape_latex(item) for item in items)
+            )
+        result_list += [
             r"\item \textbf{Certifications:} " + ', '.join(escape_latex(certification) for certification in src.certifications),
             r"\end{itemize}"
         ]

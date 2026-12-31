@@ -36,49 +36,88 @@ experience:
       - Implemented parametric URDF to test robots with different dimensions.
       - Designed, prototyped, and implemented an overtravel limit switch that cuts actuator power before mechanical travel limits are reached.
     details:
-      objective: Design a safe, adaptable glovebox mock-up and supporting tools for a high-consequence robot manipulation testbed.
+      objective: Design and build a modular glovebox mock-up and supporting tools for developing and demonstrating a robot that automates high-consequence glovebox tasks, such as nuclear waste handling. The mock-up had to match key features of a reference system I could not access directly.
       outcomes:
-        - Delivered a manufactured glovebox mock-up and an overtravel switch that cuts actuator power before the mechanical travel limit.
-        - The hardware addresses the physical testbed and overtravel-safety objectives; further testing should quantify stopping performance and reliability.
+        - Delivered a manufactured glovebox mock-up built from 80/20 extrusion that separates into three sections, so it can be moved or partially assembled in a busy lab.
+        - Delivered an actuator overtravel switch that cuts power before the mechanical travel limit, and tested that it trips with the actuator positioned about an inch short of that limit.
+        - Built a reachability simulation for comparing robot dimensions and object layouts.
       contributions:
-        - Turned open-ended requirements into modularity, assembly, human-safety, and robot-safety constraints.
-        - Refactored workspace analysis to simulate manipulator reachability and improve object arrangement.
-        - Implemented a parametric URDF so robots with different dimensions could be evaluated.
-        - Designed, prototyped, and implemented the actuator overtravel cutoff.
+        - Turned an open-ended brief into design requirements covering modularity, ease of assembly, fidelity to the real glovebox, and the safety of the robot, its users, and people nearby.
+        - Designed the enclosure so that each layer of disassembly leaves the remaining structure usable.
+        - Mounted wall panels with magnets or hinges so they give way if the manipulator crashes into them during programming and testing.
+        - Designed sheet metal parts in SolidWorks, including an aluminum panel for testing camera vision against reflective surfaces.
+        - Created engineering drawings and a bill of materials, then cut and milled the aluminum extrusion.
+        - Modified existing workspace analysis codebase and implemented a parametric URDF to evaluate reachabilty of 6-DOF Universal Robots arms of different sizes.
+        - Designed, prototyped, and implemented the overtravel cutoff circuit.
       technical_details: >-
-        The work combined physical mock-up design and fabrication with robot workspace analysis. A parametric URDF supported dimension changes, while the limit-switch circuit interrupted actuator power before mechanical overtravel.
+        **Structure and panels.** The frame is 80/20 extrusion, chosen for modularity. Sheet metal parts were either manufactured out of house or, for plastic, bent in house, with waterjet cutting used for part fabrication.
+
+        **Reachability analysis.** A parametric URDF let me change robot dimensions without rebuilding the model. Testing a grid of points in the workspace showed what each arm could reach, which informed where to place objects.
+
+        **Overtravel protection.** A limit switch interrupts actuator power before the hard stop, so protection does not depend on the robot's program behaving correctly.
       skills:
-        - Robotics testbed design
-        - URDF
-        - Workspace and reachability analysis
-        - Mechanical prototyping and fabrication
-        - Safety-focused system integration
+        - SolidWorks, including sheet metal design
+        - Engineering drawings and BOMs
+        - Manual milling, band sawing, and waterjet-cut part design
+        - ROS 2, URDF, and reachability analysis
+        - Limit switch circuits and safety-focused design
+      images:
+        - /assets/images/placeholder-project.svg
+  - title: Software Engineering Intern
+    company: Lumberfi
+    location: Remote
+    start: 2024
+    end: 2024
+    bullets:
+      - Built a Python OCR pipeline with AWS Textract that converts submitted timesheets into JSON for payroll processing.
+      - Added parsing and error handling that keeps extracted data when AWS Textract can't extract text from some timesheet fields.
+    details:
+      objective: Reduce manual timesheet transcription by turning submitted timesheets into structured data that payroll processing can use.
+      outcomes:
+        - Delivered the core workflow from submitted timesheet to JSON output.
+        - Kept partial results usable, so a field Textract couldn't extract doesn't discard the rest of the timesheet.
+      contributions:
+        - Built the OCR workflow in Python using AWS Textract to extract data from timesheets.
+        - Normalized the extracted fields into JSON for payroll processing.
+        - Wrote parsing logic and error handling to retain partial results when Textract couldn't extract text from a field.
+      technical_details: >-
+        AWS Textract handled text extraction from each submitted timesheet, and Python code normalized the extracted fields into JSON. In some cases Textract could not extract text from a field, so I designed the error handling to preserve the fields that were extracted instead of throwing out the whole timesheet.
+      skills:
+        - Python
+        - AWS Textract
+        - OCR data extraction
+        - Data normalization
+        - JSON processing
+        - Error handling
       images:
         - /assets/images/placeholder-project.svg
   - title: Software Engineering Intern
     company: Lumberfi
     location: ""
     start: 2023
-    end: 2024
+    end: 2023
+    slug: software-engineering-intern-2023
     bullets:
-      - Built a Python OCR pipeline with AWS Textract to convert timesheets to JSON for payroll processing.
-      - Implemented robust parsing and error handling to preserve partial data when fields were unreadable.
+      - Researched CometChat and presented a report to guide development of a two-way messaging service for construction workers.
+      - Developed a React proof-of-concept app integrating CometChat's messaging software.
     details:
-      objective: Reduce manual timesheet transcription by converting submitted timesheets into structured data for payroll processing.
+      objective: Evaluate CometChat, an online web messaging service, to help guide the development of a communication service for construction workers.
       outcomes:
-        - "Delivered the core workflow: timesheets are converted to JSON, and readable fields are retained when OCR cannot interpret every field."
-        - Accuracy and processing-time measurements were not quantified.
+        - Delivered a React proof-of-concept app with CometChat messaging integrated.
+        - Presented a report covering CometChat's capabilities, software integration, the proof-of-concept, and competing services.
       contributions:
-        - Built the OCR workflow with AWS Textract.
-        - Added parsing and error handling to retain partial results from imperfect scans.
+        - Researched CometChat's messaging capabilities and how it could be integrated into software.
+        - Developed the proof-of-concept app in React.
+        - Compared the market landscape of competing services.
+        - Presented my findings.
       technical_details: >-
-        The pipeline used AWS Textract for OCR and Python to normalize extracted fields into JSON. Error handling was designed to preserve usable data rather than discard an entire timesheet when one field was unreadable.
+        CometChat is an online service that provides web messaging functionality. I built a React proof-of-concept app around its messaging software to explore integration, then presented it alongside my research on the service's capabilities and competitors.
       skills:
-        - Python
-        - AWS Textract
-        - OCR data extraction
-        - JSON processing
-        - Error handling
+        - React
+        - Software integration
+        - Proof-of-concept development
+        - Product and market research
+        - Technical presentation
       images:
         - /assets/images/placeholder-project.svg
   
@@ -88,28 +127,29 @@ projects:
     end: Present
     image: https://placehold.co/400x300/1f2937/ffffff?text=TURTLE+Robot
     bullets:
-      - Led electromechanical design, system integration, and prototyping for core robot subsystems.
-      - Leading a cost-reduction initiative for a mini-bot platform, targeting under $60 per unit from $130+.
-      - Conducted trade studies and evaluated drivetrain architectures for reliable omnidirectional mobility.
-      - Built parametric, constraint-based CAD assemblies using top-down design.
+      - Defined operating conditions with a new project team, then designed and prototyped its indoor swarm robot within an 8 x 8 inch footprint.
+      - Selected kiwi drive after comparing five drivetrains, for good omnidirectional movement with the fewest components.
+      - Found motor bracket clearance and weight balance problems through chassis prototypes, then redesigned and reprinted.
+      - Worked with two teammates to design a lower-cost mini-bot, reducing estimated unit cost from over $130 to $54.
+      - Built parametric, top-down CAD assemblies so geometry updates propagated automatically.
     details:
-      objective: Develop reliable robot subsystems and reduce the mini-bot platform cost from over $130 to under $60 per unit without compromising practical mobility or integration.
+      objective: Design a ground-based swarm robot for flat indoor surfaces that fits an 8 x 8 inch footprint and moves omnidirectionally, then make the platform affordable enough to scale on a tight budget.
       outcomes:
-        - Led electromechanical design, subsystem integration, prototyping, and drivetrain evaluation.
-        - The under-$60 mini-bot cost is an active target; the available notes do not claim that it has been reached.
+        - Took the original swarm robot from problem definition through design and chassis prototyping.
+        - Improved the chassis design by increasing motor mounting bracket clearance and correcting an off-center battery placement.
+        - Reduced the mini-bot design cost to $54 per unit, about 58% below the original's $130+. The mini-bot has not been built yet.
       contributions:
-        - Led design, integration, and prototyping across core robot subsystems.
-        - Compared drivetrain architectures for omnidirectional mobility.
-        - Built parametric, constraint-based assemblies with a top-down CAD workflow.
-        - Started a cost-reduction effort with a target of less than $60 per mini-bot, down from more than $130.
+        - Helped define the problem and operating conditions, then designed the swarm robot.
+        - Prototyped chassis designs, then redesigned and reprinted to fix clearance and balance issues.
+        - Worked with two teammates on a lower-cost mini-bot, running trade studies to find cost drivers.
       technical_details: >-
-        Work spans electromechanical subsystem design and system integration. Drivetrain trade studies inform mobility decisions, while parametric top-down assemblies help coordinate geometry and evaluate design changes.
+        The robot had to drive on flat indoor ground and fit within an 8 x 8 inch square when viewed from above. I considered ball, tank, kiwi, H, and swerve drives, and picked kiwi because it kept good omnidirectional movement while using the fewest components. Chassis prototypes showed that the motor mounting brackets needed more clearance and that my battery placement would leave the robot unbalanced about its center, so I redesigned and reprinted it. The robot proved too expensive to scale on our budget, so our next step was a smaller, much cheaper mini-bot platform.
       skills:
-        - Electromechanical design
-        - System integration
+        - Requirements definition
         - Drivetrain trade studies
-        - Parametric CAD
-        - Prototyping
+        - Parametric top-down CAD
+        - 3D-printed prototyping
+        - Design for cost
       images:
         - /assets/images/placeholder-project.svg
   - title: ML Powered Spirometer
@@ -117,26 +157,35 @@ projects:
     end: 2026
     image: https://placehold.co/400x300/1f2937/ffffff?text=Spirometer
     bullets:
-      - CAD-modeled and 3D printed a spirometer prototype under hackathon time and parts constraints.
-      - Built an analog front-end to protect Arduino inputs and stabilize readings.
-      - Repaired a Bluetooth module and derived exhaled air volume from motor back-EMF.
+      - Designed and 3D printed a low-cost spirometer prototype for a team ML-based lung risk estimation project at TAMUhack.
+      - Used a 3D-printed turbine to drive a hobby motor as a generator, and derived a physics-based model relating exhaled air volume to the generated voltage over time.
+      - Built signal conditioning with a voltage divider and capacitor to protect the Arduino input and reduce noise.
+      - Fixed a faulty Bluetooth module by replacing its Molex connector with directly soldered wires.
+      - Presented the project to judges with my team.
     details:
-      objective: Prototype a compact spirometer under hackathon time and parts constraints, using a measurable electrical signal to estimate exhaled air volume.
+      objective: Build a simple, low-cost spirometer that estimates exhaled air volume, using only the parts available during a hackathon.
       outcomes:
-        - Produced a CAD-modeled, 3D-printed prototype with an analog front-end for the Arduino.
-        - The integrated prototype established the measurement approach; calibration is the next step for evaluating volume-estimation accuracy.
+        - Produced a 3D-printed prototype with its own mouthpiece, turbine, and calibration adapter.
+        - Calibration did not produce a reading because the brushed motor was notchy and too hard for airflow to drive.
+        - Presented the project to the hackathon judges as a team.
       contributions:
-        - Designed and fabricated the prototype within the available time and parts.
-        - Added input protection and signal conditioning to stabilize Arduino readings.
-        - Repaired the Bluetooth module and derived an approach for estimating exhaled volume from motor back-EMF.
+        - Handled all of the hardware, while teammates handled software and project integration.
+        - Designed and printed the body, mouthpiece, turbine, and calibration adapter on my home printer.
+        - Derived the volume model and built the signal conditioning.
+        - Diagnosed and repaired the Bluetooth module's poor electrical connection.
       technical_details: >-
-        The prototype combined a 3D-printed enclosure and an analog front-end that protected Arduino inputs. The measurement concept used the relationship between motor back-EMF and airflow to estimate exhaled volume.
+        With no encoder available, I used a turbine to spin a hobby motor as a generator and measured its back-EMF. Back-EMF is proportional to RPM, and I modeled volumetric airflow as proportional to turbine RPM, so exhaled volume is a constant k times the integral of back-EMF over time. My plan was to find k by squeezing air from bottles of known volume through the turbine over several trials, but the motor's resistance to being driven prevented this.
+
+        The Bluetooth module only sometimes worked when its connector was wiggled, which pointed to a poor electrical connection. I desoldered the Molex connector and soldered the wires directly to the module.
+
+        If I were to try this again, I would use an optical encoder, possibly a scroll wheel sensor desoldered from an old computer mouse.
       skills:
         - CAD
         - FFF/FDM 3D printing
         - Arduino
         - Analog electronics
         - Sensor signal conditioning
+        - Soldering and hardware debugging
       images:
         - /assets/images/placeholder-project.svg
   - title: Bare-Metal ARM Operating System
@@ -144,26 +193,22 @@ projects:
     end: 2025
     image: https://placehold.co/400x300/1f2937/ffffff?text=ARM+OS
     bullets:
-      - Developed a bootable ARM operating system in C and assembly using linker scripts.
-      - Wrote a UART driver with hardware register access and controlled memory layout.
-      - Built CMake and Makefile workflows for cross-compilation and QEMU virtualization.
+      - Co-developed a simple bare-metal ARM OS that boots in QEMU, as a CSCE 120 Honors team project.
+      - Wrote the UART driver and set up the Make and CMake build system.
     details:
-      objective: Build a bootable ARM operating system from the ground up and communicate through a directly implemented UART driver.
+      objective: Build a simple bootable ARM operating system that prints over UART.
       outcomes:
-        - Produced a bootable operating-system project with a UART driver and repeatable cross-compilation and QEMU workflows.
+        - The OS boots in QEMU and prints "Hello World!" and "Howdy World!, this is the OS!" over UART.
       contributions:
-        - Implemented low-level system code in C and assembly and defined memory layout with linker scripts.
-        - Wrote a UART driver using direct hardware-register access.
-        - Automated cross-compilation and QEMU virtualization with CMake and Makefiles.
+        - Wrote the UART driver with direct register access.
+        - Set up the Make and CMake build system.
+        - Helped debug the linker script for the minimal OS.
       technical_details: >-
-        The project worked close to the hardware: linker scripts controlled memory placement, the UART driver accessed device registers directly, and the build system cross-compiled the code for ARM and launched it in QEMU.
+        The minimal OS was written in C and ARM assembly and ran on an emulated ARM processor in QEMU. It prints its messages through the UART driver.
       skills:
         - C
-        - Assembly
-        - ARM systems programming
-        - Linker scripts
         - UART
-        - CMake and Make
+        - Make and CMake
         - QEMU
       images:
         - /assets/images/placeholder-project.svg
@@ -172,58 +217,76 @@ projects:
     end: 2025
     image: https://placehold.co/400x300/1f2937/ffffff?text=FRC+Team+9140
     bullets:
-      - Served as lead engineer, pit chief, and founding member.
-      - Led mechanical CAD design, manufacturing, system integration, and repair of competition robots.
-      - Qualified for the FIRST Robotics World Championship twice and trained junior members in CAD and prototyping.
+      - Founding member, lead engineer, and pit chief of Team 9140 (The Robobots).
+      - Designed, built, and wired industrial-size competition robots with a heavy focus on robustness and strength.
+      - Led repairs between matches and delegated tasks at home and at competitions.
+      - Reached the FIRST Championship in 2023 and 2025 and was a Finalist at the 2025 Texas Championship.
     details:
-      objective: Design, build, and maintain competition robots while developing the team's engineering capability from its founding.
+      objective: Design and build strong, reliable competition robots that complete every game task efficiently with as little robot as possible.
       outcomes:
-        - Qualified for the FIRST Robotics World Championship twice.
-        - Trained junior members in CAD and prototyping.
+        - Reached the FIRST Championship, the highest-level international event, in 2023 and 2025.
+        - Finished as a Finalist at the 2025 Texas Championship and the 2025 Belton District Competition.
+        - Won the Quality Award.
+        - Won the Highest Rookie Seed Award twice.
       contributions:
-        - Served as lead engineer, pit chief, and founding member.
-        - Led mechanical CAD, manufacturing, robot integration, and competition repairs.
-        - Helped junior teammates build CAD and prototyping skills.
+        - Designed mechanical systems in Onshape to meet game goals.
+        - Built mechanisms using 3D printing, hand tools, power tools, and a drill press.
+        - Reinforced structures with gussets and J-B Weld.
+        - Managed wiring and electrical components, including motors, power distribution, controllers, and sensors.
+        - Led pit repairs between matches and directed pit, scouting, and field tasks.
+        - Organized team meetings by setting goals and timelines and delegating tasks.
+        - Onboarded and mentored new members.
       technical_details: >-
-        The work covered the mechanical lifecycle of competition robots, from CAD and manufacturing through system integration and rapid pit repairs. This required coordinating design decisions with assembly and service needs.
+        My design approach was to build only what the game tasks required, then make it very strong. I kept mechanisms simple, reinforced them with gussets and J-B Weld, and used large final-stage sprockets to reduce backlash in chain-driven mechanisms.
       skills:
-        - Mechanical CAD
-        - Manufacturing and prototyping
-        - Robot system integration
-        - Competition troubleshooting
-        - Technical leadership
+        - Onshape
+        - Design for robustness
+        - Mechanical fabrication
+        - Wiring and soldering
+        - Competition repairs
+        - Team leadership and mentoring
       images:
         - /assets/images/placeholder-project.svg
 
 skills:
-  languages:
-    - Python
-    - C/C++
-    - C
-    - Java
-    - Assembly
-    - JavaScript
-  frameworks:
-    - ROS2
-    - MoveIt
-    - URDF
-  tools:
+  design_and_cad:
     - SolidWorks
     - Onshape
-    - KiCad
+    - Sheet Metal Design
+    - Engineering Drawings
+    - BOMs
     - DFM
     - DFA
     - Bild PDM
-    - Git
-    - CMake
+  fabrication_and_prototyping:
     - FFF/FDM 3D Printing
     - Band Saw
     - Manual Mill
-  ai_tools:
+    - Drill Press
+    - Hand and Power Tools
+  electronics:
+    - KiCad
+    - Arduino
+    - Soldering
+    - Wiring
+  robotics_and_simulation:
+    - ROS2
+    - MoveIt
+    - URDF
+  programming_languages:
+    - Python
+    - C/C++
+    - Java
+    - Assembly
+    - JavaScript
+  software_and_dev_tools:
+    - Git
+    - Make
+    - CMake
+    - QEMU
+    - React
     - AWS Textract
-    - Universal Robots e-Series Core
-    - Universal Robots e-Series Pro
-    - Universal Robots e-Series Application
+    - Boto3
 
 certifications:
   - Universal Robots e-Series Core Track

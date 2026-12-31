@@ -28,6 +28,7 @@ experience:
   include:
     - 0
     - 1
+    - 2
 
 projects:
   include:
@@ -38,10 +39,12 @@ projects:
 
 skills:
   include:
-    - languages
-    - frameworks
-    - tools
-    - ai_tools
+    - design_and_cad
+    - fabrication_and_prototyping
+    - electronics
+    - robotics_and_simulation
+    - programming_languages
+    - software_and_dev_tools
 
 certifications:
   include:

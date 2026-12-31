@@ -15,7 +15,11 @@ class JekyllRenderer(Renderer):
         self._order_index = 1
 
     def _detail_permalink(self, section: str, item: SimpleNamespace) -> str:
-        slug = re.sub(r"[^a-z0-9]+", "-", item.title.lower()).strip("-")
+        slug = getattr(
+            item,
+            "slug",
+            re.sub(r"[^a-z0-9]+", "-", item.title.lower()).strip("-"),
+        )
         return f"/{section}/{slug}/"
 
     def _write_detail_page(
@@ -185,13 +189,19 @@ order: {self._order_index}
         with open(f"{dest}/rendered_skills_certifications.md", 'w') as md:
             md.write(self._make_preamble("Skills & Certifications", "/skills-certifications/"))
             for category, items in src.skills.__dict__.items():
+                category_label = (
+                    category.replace("_and_", " & ")
+                    .replace("_", " ")
+                    .title()
+                    .replace("Cad", "CAD")
+                    .replace("Ai ", "AI ")
+                )
                 result_list += [
                     "{% capture " + category + "_list %}",
                     *[f"- {item}" for item in items],
                     "{% endcapture %}",
                     "{% include dropdown-list.html " 
-                      # TODO: Hardcoded fix, but works for now. Need to find a better way to handle this.
-                      + f"title='{category.replace("_", " ").title().replace("Ai ", "AI ")}' "
+                      + f"title='{category_label}' "
                       + f"content={category}_list "
                       + f"short=true"
                       + " %}"
